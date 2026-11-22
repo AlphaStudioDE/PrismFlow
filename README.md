@@ -1,89 +1,78 @@
-# SnapScreen
+# PrismFlow
 
-## Your printer. A more inspiring experience.
+## Touchscreen control and filament changer integration for Snapmaker U1
 
-SnapScreen brings a clear, expressive touch experience to Snapmaker U1.
-From preparing a print to watching the final layer, keep the information and
-controls that matter close at hand.
+PrismFlow brings printer controls, configurable dashboards, live monitoring,
+file browsing, G-code previews, camera viewing, macros and filament changer
+integration to a dedicated ESP32-P4 touchscreen beside the printer.
 
-**More creative freedom. Less interruption. One beautifully organized workspace.**
+The current beta connects Snapmaker U1 with up to four Creality CFS Nano units,
+providing up to 16 filament inputs. It communicates with the printer over the
+local network without requiring a modification of the printer firmware.
+Hardware assembly and ongoing beta testing are part of this DIY project.
 
-## Create in more colors
+## PrismFlow and the free SnapScreen panel
 
-Explore multi-color printing with up to **16 colors** in supported configurations.
-Keep materials in view and follow your creative workflow through one coherent
-interface. Advanced material features remain a development preview while
-real-world testing continues.
+**This is the original project repository, renamed from SnapScreen to PrismFlow.**
+Its history, releases, issues and stars remain with this repository.
 
-## Everything you need, beautifully presented
+**PrismFlow** includes filament changer integration and retains the existing
+device activation system. Existing device tickets remain valid; the repository
+rename does not change activation keys, device identity or the licence service.
 
-- **See the whole picture.** Follow temperatures, progress and remaining time
-  from a dashboard shaped around your workflow.
-- **Stay in control.** Reach everyday printer actions through a touch-first
-  experience designed for the workshop.
-- **Preview with confidence.** Browse jobs and explore print previews before
-  starting your next project.
-- **Keep an eye on the result.** Check the camera view and inspect the details
-  that matter without interrupting your flow.
-- **Make it yours.** Arrange your dashboard and choose an appearance that fits
-  your printer, your workspace and the way you like to work.
-- **Keep improving.** Receive new SnapScreen releases through the built-in
-  update experience.
+**[SnapScreen](https://github.com/AlphaStudioDE/SnapScreen)** is the separate,
+free printer-panel product. It needs no activation payment or ticket. Changer
+controls are grey and inactive in SnapScreen, while normal printer-native tool
+selection remains available. Its panel-only build does not require the external
+changer hardware.
 
-## Two editions. One familiar experience.
+The two products share a maintained codebase, with hardware-specific builds.
+Free distribution does not imply an open-source licence. This public repository
+contains public project information and signed distribution assets, not private
+firmware source, signing keys or personal activation tickets.
 
-**SnapScreen Standard** offers a compact, practical printer-side experience.
-**SnapScreen XL** provides a roomier view for users who want more screen space.
-Choose the firmware intended for your edition; never interchange the two.
+## Hardware and downloads
 
-## Get started
+The currently distributed dual-P4 XL firmware targets the supported GUITION
+JC1060P470 M3/ETH carrier and 7-inch 1024 × 600 capacitive display combination.
+Older P4 and new P4 v3.x require distinct images and SDK/panel configurations.
+The automatic USB helper selects the CPU family; CPU revision detection does
+not identify arbitrary LCD panel variants.
 
-**SnapScreen XL — first installation or installer upgrade:** download the
-[Instalator dla testerów / Tester installer 1.0.4](https://github.com/AlphaStudioDE/SnapScreen/releases/tag/SnapScreen_Tester_Installer)
-and follow the included Polish or English instructions. This package is for the
-XL ESP32-P4 / JC1060P470 / 16 MiB board only.
+[Browse current public firmware releases](https://github.com/AlphaStudioDE/PrismFlow/releases/latest).
+PrismFlow uses `firmwarexl.ssota` for older P4 and `firmwarexl-p4v3.ssota` for the
+new family. Signed `.ssota` application packages are not raw USB boot images.
+Use the correct complete installer and guide, not guessed flash offsets.
 
-Installer 1.0.4 uses the updated PrismFlow licence service. Older installers through
-1.0.3 need the new USB package for online ordering or licence collection; the old
-service address does not redirect. Preserve NVS and your existing device ticket.
-Do not buy another licence to migrate. Updating full firmware alone does not replace
-an older mini-installer.
+Historical release tags retain their `SnapScreen_...` names for compatibility.
+Their asset bytes and release identities were preserved during the rename.
+The latest public release remains the existing 1.0.7 distribution, which retains
+1.0.6 application images for older P4 and 1.0.7 images for new P4.
 
-**Already running activated XL firmware:** use the built-in updater for encrypted
-OTA 1.0.4. Existing device tickets remain valid. The latest full-firmware release and
-the tester USB installer are separate downloads; exact 1.0.4 hardware acceptance
-remains pending.
+The [historical tester installer 1.0.4](https://github.com/AlphaStudioDE/PrismFlow/releases/tag/SnapScreen_Tester_Installer)
+is retained for existing links. **It is not the new dual-P4 installer and must
+not be used on P4 v3.x.** Beta testers should use the complete dual-P4 kit provided
+through the tester channels, with its matching instructions and hashes.
 
-[Download the latest release](https://github.com/AlphaStudioDE/SnapScreen/releases/latest)
-| [Browse releases](https://github.com/AlphaStudioDE/SnapScreen/releases)
-| [Share feedback](https://github.com/AlphaStudioDE/SnapScreen/issues)
+## Existing installations and download links
 
-SnapScreen is actively developed. Release notes describe user-facing changes
-and known limitations. Experimental capabilities should not be treated as
-production-ready or used with unapproved hardware configurations.
+Already-installed firmware may contain the former `AlphaStudioDE/SnapScreen`
+download address. Because that name now belongs to the free SnapScreen product,
+selected previously public release assets are also mirrored there byte-for-byte
+as legacy compatibility downloads. They do not bypass PrismFlow activation.
 
-When sharing feedback, include your SnapScreen edition, installed version and
-a short description of the issue. Please never publish credentials, activation
-information or other private data.
+Future builds route PrismFlow updates to this repository and free SnapScreen
+updates to its separate repository. Existing installed firmware does not change
+its embedded addresses merely because a repository was renamed.
 
-## Support the journey
+Never use `--force`, erase NVS to bypass a refusal, or use another board's flash
+backup. Preserve the verified private backup created by the installer. Do not
+publish full dumps, credentials or personal device tickets in public issues.
 
-Your support helps fund continued development and real-world testing.
+## Project status and community
 
-- [Buy Me a Coffee](https://buymeacoffee.com/damianborkk)
-- PayPal: `damianborkowski88@gmail.com`
-
-Support is voluntary, not a purchase of an activation key or license.
-
-## Independent by design
-
-SnapScreen is an independent project for Snapmaker U1 owners. It is not
-affiliated with or endorsed by Snapmaker. Product names belong to their
-respective owners.
-
-Copyright (c) 2026 Damian Borkowski. All rights reserved.
-
-This repository is the public information and firmware distribution channel
-for SnapScreen. Download access does not grant a license to the implementation.
-Unless explicitly stated otherwise, contents may not be copied, modified or
-redistributed.
+PrismFlow is an independent DIY beta project by Damian Borkowski. Hardware,
+filament changer integration and individual workflows require testing on the
+actual setup. No official endorsement by a printer or changer manufacturer is
+implied. Follow the PrismFlow community and tester channels for current assembly
+instructions, supported configurations and release guidance.
