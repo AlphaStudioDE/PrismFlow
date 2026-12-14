@@ -1,0 +1,74 @@
+name: XL macOS installer
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, arch: arm64}
+          - {os: macos-15-intel, arch: x86_64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Build and verify standalone XL installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          curl -fLsS --retry 3 https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.0.11_firmware/XL-USB-Installer-input-1.0.11.zip -o input.zip
+          echo '326dd4687c6e7091dcf20e713652d1aefb89c97db7b5ad25623e08f13ad19a29  input.zip' | shasum -a 256 -c -
+          unzip -q input.zip
+          python -m pip install esptool==4.14.0 pyinstaller==6.16.0
+          python flash.py --check-only
+          python -m PyInstaller --clean --onefile --name XL-Installer --collect-all esptool --collect-all serial --copy-metadata esptool --add-data 'manifest.json:.' --add-data 'variants:variants' flash.py
+          mkdir XL
+          cp dist/XL-Installer XL/
+          cat > XL/Install.command <<'END'
+          #!/bin/bash
+          cd "$(dirname "$0")" || exit 1
+          echo "SnapScreen / PrismFlow XL 1.0.11 | USB setup"
+          echo "Already installed? Use Check for updates on the panel instead."
+          echo "1 - Standard setup    2 - Reviewed factory demo migration    3 - Check files"
+          read -r -p "Choose 1, 2 or 3: " opt
+          case "$opt" in
+            1) ./XL-Installer ;;
+            2) ./XL-Installer --factory-migration ;;
+            3) ./XL-Installer --check-only ;;
+            *) echo "Cancelled" ;;
+          esac
+          read -r -p "Press Return to close."
+          END
+          chmod 755 XL/Install.command
+          cat > XL/README.txt <<'END'
+          SnapScreen / PrismFlow XL | macOS | 1.0.11
+          Existing installations can update on the panel without USB.
+          Extract the entire ZIP. Connect one idle XL panel with a data cable. Close serial monitors.
+          Open Install.command. Option 3 validates the files without connecting to hardware.
+          Use 1 for normal setup. Use 2 only for a supported original factory demo.
+          Verify the selected port before typing FLASH. Never disconnect during a write.
+          Keep ~/SnapScreen/backups/tester-installer private. Never send a complete flash backup.
+          The dual-P4 USB wizard from kit 1.0.7 selects the board revision. Remove SD.
+          On the touchscreen connect Wi-Fi, choose Network and your product to get the current firmware.
+          SnapScreen is free. PrismFlow needs activation. This does not update C6.
+          The package is not notarized by Apple. If blocked, verify the release checksum and origin.
+          END
+          zip -qr XL-macOS-${{ matrix.arch }}-1.0.11.zip XL
+          unzip -q XL-macOS-*.zip -d check
+          cd check/XL
+          bash -n Install.command
+          test -x Install.command
+          ./XL-Installer --check-only
+          ./XL-Installer --embedded-esptool version | grep 4.14.0
+          ./XL-Installer --embedded-esptool --chip esp32p4 --help >/dev/null
+          printf '3\n\n' | ./Install.command | grep 'Package files verified'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: XL-macOS-*.zip
+          if-no-files-found: error
