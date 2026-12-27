@@ -1,25 +1,3 @@
-## PrismFlow XL 1.0.12
-
-**Already installed?** Use **Check for updates** on your panel. Your saved dashboard layouts carry over.
-
-**First installation** · [Windows x64](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.0.12_firmware/PrismFlow-XL-Windows-x64-1.0.12-Dual-P4.zip) · [macOS Apple Silicon](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.0.12_firmware/XL-macOS-arm64-1.0.11.zip) · [macOS Intel](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.0.12_firmware/XL-macOS-x86_64-1.0.11.zip) · [Checksums](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.0.12_firmware/SHA256SUMS.txt)
-
-Extract the entire archive. The USB wizard detects the ESP32-P4 revision. Choose **PrismFlow → Network** for the current firmware. The Windows ZIP also includes both P4 versions for offline SD installation. SnapScreen is free. PrismFlow requires activation. The macOS installers are not notarized by Apple.
-
-### 1.0.12
-
-PrismFlow now lets the calibration worker finish CFS Nano parking after insertion. Wait for parking to complete after each filament. The free panel continues to use native U1 controls. The macOS 1.0.11 launcher downloads the latest firmware through Network.
-
-### Previous dashboard improvements
-
-- Larger dashboard widgets show more information about print progress, temperatures, files, macros and motion.
-- SnapScreen shows the four native U1 spools and a dedicated Filaments console. PrismFlow adds external changer controls.
-- Satin Ribbon icons and improved guidance for empty dashboards and interrupted installations.
-
-Both hardware builds and desktop installer checks passed. Physical testing of 1.0.12 is pending.
-
----
-
 # PrismFlow
 
 ## Touchscreen control and filament changer integration for Snapmaker U1
@@ -32,6 +10,32 @@ The current beta connects Snapmaker U1 with up to four Creality CFS Nano units,
 providing up to 16 filament inputs. It communicates with the printer over the
 local network without requiring a modification of the printer firmware.
 Hardware assembly and ongoing beta testing are part of this DIY project.
+
+## PrismFlow XL 1.2.0
+
+**Hardware testing is pending.** Both P4 builds passed local checks. This release has not been tested on physical panels. Real CFS filament changes still need verification. Supervise the first changes and check the purge and actual extrusion.
+
+On an idle PrismFlow XL panel, open **Settings → Check for updates** and confirm **1.2.0** after restart. Existing installations can update without USB. This release does not update the C6.
+
+| Use case | Downloads |
+| --- | --- |
+| First setup on Windows | [Windows x64, both P4 families](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.2.0_firmware/PrismFlow-XL-Windows-x64-1.2.0-Dual-P4.zip) |
+| First setup on macOS | [Apple Silicon](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.2.0_firmware/XL-macOS-arm64-1.0.11.zip) · [Intel](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.2.0_firmware/XL-macOS-x86_64-1.0.11.zip) |
+| SD update for an installed XL panel | [P4 v1](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.2.0_firmware/PrismFlow-XL-1.2.0-P4-v1-SD.zip) · [P4 v3](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.2.0_firmware/PrismFlow-XL-1.2.0-P4-v3-SD.zip) |
+| Verification and feedback | [SHA-256 checksums](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.2.0_firmware/SHA256SUMS.txt) · [Tester checklist](https://github.com/AlphaStudioDE/PrismFlow/releases/download/SnapScreen_1.2.0_firmware/PrismFlow-1.2.0-Tester-Checklist-EN.txt) |
+
+For a first installation, extract the complete ZIP. Select **PrismFlow** in the installer. Existing activation stays with the device. Keep your backup and ticket private. Choose **Network** for the current firmware. The Windows ZIP also includes the offline SD files. Both macOS network launchers retain version 1.0.11 and are not notarized by Apple.
+
+[Release notes](https://github.com/AlphaStudioDE/PrismFlow/releases/tag/SnapScreen_1.2.0_firmware) · [Tester downloads](https://github.com/AlphaStudioDE/PrismFlow/releases/tag/SnapScreen_Tester_Installer) · [Previous release](https://github.com/AlphaStudioDE/PrismFlow/releases/tag/SnapScreen_1.1.11_firmware)
+
+### What changed
+
+- A pending CFS change is checked against the current print, file, connection and operation before it runs.
+- Retry loading checks the same paused job, slot, calibration and filament state. A fresh empty-head reading is required. A successful retry requests one resume.
+- The 14 mm assist, brake behavior, withdrawal distances and purge settings are unchanged. If material stops flowing, stop the test and note the error code and step.
+- If Klipper restarts, the panel discards pending commands and waits for fresh printer data.
+- The panel rechecks the print session before starting a file. It also checks for filament operations before a print or update.
+- Preview colors keep their tool positions, including repeated colors and empty entries. The G-code palette takes priority.
 
 ## PrismFlow and the free SnapScreen panel
 
@@ -68,13 +72,6 @@ Use the correct complete installer and guide, not guessed flash offsets.
 
 Historical release tags retain their `SnapScreen_...` names for compatibility.
 Their asset bytes and release identities were preserved during the rename.
-The latest public release remains the existing 1.0.7 distribution, which retains
-1.0.6 application images for older P4 and 1.0.7 images for new P4.
-
-The [historical tester installer 1.0.4](https://github.com/AlphaStudioDE/PrismFlow/releases/tag/SnapScreen_Tester_Installer)
-is retained for existing links. **It is not the new dual-P4 installer and must
-not be used on P4 v3.x.** Beta testers should use the complete dual-P4 kit provided
-through the tester channels, with its matching instructions and hashes.
 
 ## Existing installations and download links
 
@@ -83,7 +80,7 @@ download address. Because that name now belongs to the free SnapScreen product,
 selected previously public release assets are also mirrored there byte-for-byte
 as legacy compatibility downloads. They do not bypass PrismFlow activation.
 
-Future builds route PrismFlow updates to this repository and free SnapScreen
+Current builds route PrismFlow updates to this repository and free SnapScreen
 updates to its separate repository. Existing installed firmware does not change
 its embedded addresses merely because a repository was renamed.
 
